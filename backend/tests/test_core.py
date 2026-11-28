@@ -130,7 +130,7 @@ async def test_reservation_rejects_impossible_date_and_time():
 @pytest.mark.asyncio
 async def test_tools_requiring_confirmation_flag():
     """Verificar que las herramientas sensibles tienen needs_confirmation=True."""
-    from app.tools.handlers import build_registry, InMemoryRepository
+    from app.tools.handlers import InMemoryRepository, build_registry
 
     reg = build_registry(InMemoryRepository())
 
@@ -139,14 +139,14 @@ async def test_tools_requiring_confirmation_flag():
     for name in tools_with_confirmation:
         tool = reg._tools.get(name)
         assert tool is not None, f"Herramienta {name} debe estar registrada"
-        assert tool.needs_confirmation == True, f"Herramienta {name} debe requerir confirmación"
+        assert tool.needs_confirmation, f"Herramienta {name} debe requerir confirmación"
 
     # Las herramientas de solo lectura no requieren confirmación
     tools_without_confirmation = ["check_inventory", "check_reservation", "search_knowledge_base", "lookup_customer", "check_order", "transfer_to_human"]
     for name in tools_without_confirmation:
         tool = reg._tools.get(name)
         assert tool is not None, f"Herramienta {name} debe estar registrada"
-        assert tool.needs_confirmation == False, f"Herramienta {name} no debe requerir confirmación"
+        assert not tool.needs_confirmation, f"Herramienta {name} no debe requerir confirmación"
 
 
 @pytest.mark.asyncio
