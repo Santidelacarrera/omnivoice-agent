@@ -14,7 +14,7 @@
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
-    "@playwright/test": "^1.65.2",
+    "@playwright/test": "^1.66.1",
     "@tailwindcss/postcss": "^4.3.3",
     "@types/node": "^22.20.7",
     "@types/react": "^19.0.0",
